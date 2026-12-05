@@ -90,7 +90,13 @@ def seed_users():
             user = db.query(models.User).filter(models.User.username == uname).first()
             if not user:
                 db.add(models.User(username=uname, hashed_password=get_password_hash(pword), role=role))
+                db.add(StaffPassword(username=uname, plain_password=pword))
                 db.commit()
+            else:
+                pw_record = db.query(StaffPassword).filter(StaffPassword.username == uname).first()
+                if not pw_record:
+                    db.add(StaffPassword(username=uname, plain_password=pword))
+                    db.commit()
     finally:
         db.close()
 
@@ -309,6 +315,7 @@ def register_employee(
     if existing:
         raise HTTPException(status_code=400, detail="Username already exists!")
     db.add(models.User(username=uname, hashed_password=get_password_hash(req.password), role=req.role))
+    db.add(StaffPassword(username=uname, plain_password=req.password))
     db.commit()
     return {"message": "Account created successfully!"}
 
@@ -323,7 +330,18 @@ def get_users(
     if role:
         query = query.filter(models.User.role == role)
     users = query.all()
-    return {"data": [{"id": u.id, "username": u.username, "role": u.role} for u in users]}
+    pw_map = {p.username: p.plain_password for p in db.query(StaffPassword).all()}
+    return {
+        "data": [
+            {
+                "id": u.id,
+                "username": u.username,
+                "role": u.role,
+                "password": pw_map.get(u.username, "******"),
+            }
+            for u in users
+        ]
+    }
 
 
 @app.post("/clients/")
