@@ -125,6 +125,13 @@
     <div id="authContainer" class="w-full h-full flex items-center justify-center fixed inset-0 bg-gradient-to-br from-[#f8fafc] via-[#eff6ff] to-[#f0fdf4] z-40 px-4 overflow-y-auto py-8">
 
         <div id="portalSelector" class="glass-panel p-8 sm:p-10 rounded-[2rem] shadow-glass-lg max-w-lg w-full text-center transition-all duration-300">
+            <div class="mb-6 bg-emerald-50/90 border border-emerald-200 rounded-2xl px-4 py-3 text-left flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                <div class="text-xs font-bold text-emerald-900">
+                    <span class="uppercase tracking-wider text-emerald-700 block text-[10px] font-black mb-0.5">🔑 Live Demo Admin Access</span>
+                    ID: <code class="bg-white px-2 py-0.5 rounded border border-emerald-200 font-mono text-[#243242]">admin</code> &nbsp;|&nbsp; Pass: <code class="bg-white px-2 py-0.5 rounded border border-emerald-200 font-mono text-[#243242]">admin123</code>
+                </div>
+                <button type="button" onclick="openDemoAdminLogin()" class="bg-[#28a745] hover:bg-[#218838] text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-sm transition-all active:scale-95">Quick Fill</button>
+            </div>
             <div class="mb-8 sm:mb-10 flex justify-center items-center" id="logo-target-selector">
                 <script>document.getElementById('logo-target-selector').innerHTML = renderPerfectLogo('normal', true);</script>
             </div>
@@ -142,7 +149,13 @@
         <div id="staffLoginForm" class="hidden glass-panel p-8 sm:p-12 rounded-[2rem] shadow-glass-lg max-w-xl w-full relative overflow-hidden">
             <div class="absolute -top-20 -right-20 w-64 h-64 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 pointer-events-none"></div>
 
-            <button onclick="showForm('selector')" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-600 font-extrabold text-xs uppercase tracking-wider transition-all shadow-sm border border-slate-200 mb-6 sm:mb-8 relative z-10 transform hover:-translate-y-0.5 active:scale-95">&larr; Back to hub</button>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8 relative z-10">
+                <button onclick="showForm('selector')" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-600 font-extrabold text-xs uppercase tracking-wider transition-all shadow-sm border border-slate-200 transform hover:-translate-y-0.5 active:scale-95">&larr; Back to hub</button>
+                <div class="bg-emerald-50/95 border border-emerald-200 rounded-2xl px-3.5 py-2 flex items-center gap-2.5 text-xs font-bold text-emerald-900 shadow-sm">
+                    <span>🔑 Admin: <code class="bg-white px-1.5 py-0.5 rounded border border-emerald-200 font-mono">admin</code> / <code class="bg-white px-1.5 py-0.5 rounded border border-emerald-200 font-mono">admin123</code></span>
+                    <button type="button" onclick="fillDemoAdmin()" class="bg-[#28a745] hover:bg-[#218838] text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition-all">Fill</button>
+                </div>
+            </div>
 
             <div class="mb-6 sm:mb-8 flex items-center relative z-10" id="logo-target-staff">
                 <script>document.getElementById('logo-target-staff').innerHTML = renderPerfectLogo('normal');</script>
@@ -697,6 +710,16 @@
         }
 
         function queueToast(msg) { instantToast(msg, false); }
+
+        function fillDemoAdmin() {
+            document.getElementById('internal_username').value = 'admin';
+            document.getElementById('internal_password').value = 'admin123';
+        }
+
+        function openDemoAdminLogin() {
+            showForm('staffForm');
+            fillDemoAdmin();
+        }
 
         function showForm(formType) {
             ['portalSelector', 'staffLoginForm', 'buyerLoginForm', 'buyerRegisterForm'].forEach(id => {
